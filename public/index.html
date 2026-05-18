@@ -718,7 +718,9 @@
         <div class="form-grid">
           <div class="form-group"><label>Invoice No</label><input type="text" id="si-no" readonly style="color:var(--text3)"></div>
           <div class="form-group"><label>Date</label><input type="date" id="si-date"></div>
-          <div class="form-group"><label>Customer</label>
+          <div class="form-group">
+            <label style="display:flex;justify-content:space-between">Customer <span style="color:var(--accent);cursor:pointer;text-transform:none;font-weight:600" onclick="showAddPartyForm()">+ Quick Add</span></label>
+            <input type="text" class="search-box" style="margin-bottom:4px;padding:4px 8px;font-size:11px" placeholder="🔍 Filter customers..." oninput="filterSelect(this, 'si-party')">
             <select id="si-party" onchange="loadOutstanding('si-party','si-bills','Sales')">
               <option value="">Select Customer</option>
             </select>
@@ -733,7 +735,7 @@
         </div>
         <div style="margin-bottom:8px;font-size:11px;color:var(--text2);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.8px">Line Items</div>
         <table class="line-table">
-          <thead><tr><th>#</th><th style="width:200px">Medicine</th><th>HSN</th><th>Batch</th><th>Qty</th><th>Unit</th><th>MRP</th><th>Rate</th><th>Disc%</th><th>Amount</th><th>GST%</th><th>CGST</th><th>SGST</th><th>Total</th><th></th></tr></thead>
+          <thead><tr><th>#</th><th style="width:200px">Medicine <span style="color:var(--accent);cursor:pointer;text-transform:none;font-size:9px" onclick="showAddMedicineForm()">[+ Add]</span></th><th>HSN</th><th>Batch</th><th>Qty</th><th>Unit</th><th>MRP</th><th>Rate</th><th>Disc%</th><th>Amount</th><th>GST%</th><th>CGST</th><th>SGST</th><th>Total</th><th></th></tr></thead>
           <tbody id="si-tbody">
             <tr id="si-row-1">
               <td>1</td>
@@ -783,7 +785,9 @@
         <div class="form-grid">
           <div class="form-group"><label>Voucher No</label><input type="text" id="pi-no" readonly style="color:var(--text3)"></div>
           <div class="form-group"><label>Date</label><input type="date" id="pi-date"></div>
-          <div class="form-group"><label>Vendor / Distributor</label>
+          <div class="form-group">
+            <label style="display:flex;justify-content:space-between">Vendor / Distributor <span style="color:var(--accent);cursor:pointer;text-transform:none;font-weight:600" onclick="showAddPartyForm()">+ Quick Add</span></label>
+            <input type="text" class="search-box" style="margin-bottom:4px;padding:4px 8px;font-size:11px" placeholder="🔍 Filter vendors..." oninput="filterSelect(this, 'pi-party')">
             <select id="pi-party"><option value="">Select Vendor</option></select>
           </div>
           <div class="form-group"><label>Vendor Bill No</label><input type="text" id="pi-ref" placeholder="Supplier invoice number"></div>
@@ -794,7 +798,7 @@
         </div>
         <div style="margin-bottom:8px;font-size:11px;color:var(--text2);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.8px">Line Items</div>
         <table class="line-table">
-          <thead><tr><th>#</th><th style="width:180px">Medicine</th><th>Batch No</th><th>Mfg Date</th><th>Exp Date</th><th>Qty</th><th>Free</th><th>Unit</th><th>Rate</th><th>MRP</th><th>GST%</th><th>Amount</th><th>Total</th><th></th></tr></thead>
+          <thead><tr><th>#</th><th style="width:180px">Medicine <span style="color:var(--accent);cursor:pointer;text-transform:none;font-size:9px" onclick="showAddMedicineForm()">[+ Add]</span></th><th>Batch No</th><th>Mfg Date</th><th>Exp Date</th><th>Qty</th><th>Free</th><th>Unit</th><th>Rate</th><th>MRP</th><th>GST%</th><th>Amount</th><th>Total</th><th></th></tr></thead>
           <tbody id="pi-tbody">
             <tr id="pi-row-1">
               <td>1</td>
@@ -842,13 +846,13 @@
           <div class="form-group"><label>Date</label><input type="date" id="rc-date"></div>
           <div class="form-group"><label>Received In (Bank/Cash)</label>
             <select id="rc-account">
-              <option value="7">Stanbic Bank – Current</option>
-              <option value="8">MTN Mobile Money</option>
-              <option value="9">Cash in Hand</option>
+              <option value="">Loading accounts...</option>
             </select>
           </div>
           <div class="form-group"><label>Amount (UGX)</label><input type="number" id="rc-amount" placeholder="0" oninput="updateRcTotal()"></div>
-          <div class="form-group"><label>Received From (Customer)</label>
+          <div class="form-group">
+            <label style="display:flex;justify-content:space-between">Received From (Customer) <span style="color:var(--accent);cursor:pointer;text-transform:none;font-weight:600" onclick="showAddPartyForm()">+ Quick Add</span></label>
+            <input type="text" class="search-box" style="margin-bottom:4px;padding:4px 8px;font-size:11px" placeholder="🔍 Filter customers..." oninput="filterSelect(this, 'rc-party')">
             <select id="rc-party" onchange="loadOutstanding('rc-party','rc-bills','Sales')"><option value="">Select Customer</option></select>
           </div>
           <div class="form-group"><label>Payment Mode</label>
@@ -879,13 +883,13 @@
           <div class="form-group"><label>Date</label><input type="date" id="pv-date"></div>
           <div class="form-group"><label>Pay From (Bank/Cash)</label>
             <select id="pv-account">
-              <option value="7">Stanbic Bank – Current</option>
-              <option value="8">MTN Mobile Money</option>
-              <option value="9">Cash in Hand</option>
+              <option value="">Loading accounts...</option>
             </select>
           </div>
           <div class="form-group"><label>Amount (UGX)</label><input type="number" id="pv-amount" placeholder="0"></div>
-          <div class="form-group"><label>Pay To (Vendor)</label>
+          <div class="form-group">
+            <label style="display:flex;justify-content:space-between">Pay To (Vendor) <span style="color:var(--accent);cursor:pointer;text-transform:none;font-weight:600" onclick="showAddPartyForm()">+ Quick Add</span></label>
+            <input type="text" class="search-box" style="margin-bottom:4px;padding:4px 8px;font-size:11px" placeholder="🔍 Filter vendors..." oninput="filterSelect(this, 'pv-party')">
             <select id="pv-party" onchange="loadOutstanding('pv-party','pv-bills','Purchase')"><option value="">Select Vendor</option></select>
           </div>
           <div class="form-group"><label>Payment Mode</label>
@@ -1004,8 +1008,21 @@
   </div>
 </div>
 
+<datalist id="medicine-list"></datalist>
+<datalist id="party-list"></datalist>
+
 <script>
 const API = ''; // same-origin; change to 'http://localhost:5000' for dev
+
+function filterSelect(input, selectId) {
+  const q = input.value.toLowerCase();
+  const sel = document.getElementById(selectId);
+  const opts = sel.options;
+  for (let i = 0; i < opts.length; i++) {
+    const txt = opts[i].text.toLowerCase();
+    opts[i].style.display = txt.includes(q) ? '' : 'none';
+  }
+}
 const fmt = (n) => new Intl.NumberFormat('en-UG').format(Math.round(n||0));
 const fmtC = (n) => `UGX ${fmt(n)}`;
 const today = () => new Date().toISOString().slice(0,10);
@@ -1089,6 +1106,13 @@ function showAddPartyForm() {
   openModal('👥 Add New Party', html, saveParty);
 }
 
+async function refreshAllDropdowns() {
+  await Promise.all([
+    loadPartyDropdowns(),
+    loadItemDropdowns()
+  ]);
+}
+
 async function saveParty() {
   const data = {
     name: document.getElementById('p-name').value,
@@ -1102,18 +1126,25 @@ async function saveParty() {
   };
   if (!data.name) return alert('Party name is required');
   const res = await apiFetch('/api/parties', { method:'POST', body:JSON.stringify(data) });
-  if (res?.success) { toast('✅ Party added!'); closeModal(); loadParties(); }
+  if (res?.success) {
+    toast('✅ Party added!');
+    closeModal();
+    loadParties();
+    loadPartyDropdowns(); // Refresh dropdowns immediately
+  }
   else { alert('Error adding party: ' + (res?.error || 'Unknown error')); }
 }
 
 // ─── ADD MEDICINE FORM ─────────────────────────────────────────────────────
-function showAddMedicineForm() {
+async function showAddMedicineForm() {
+  const catRes = await apiFetch('/api/stock-categories');
+  const cats = catRes?.categories || [];
   const html = `
     <div class="form-grid">
       <div class="form-group span3"><label>Medicine Name</label><input type="text" id="m-name" placeholder="e.g. Panadol 500mg"></div>
       <div class="form-group"><label>Salt Composition</label><input type="text" id="m-salt"></div>
       <div class="form-group"><label>Category</label>
-        <select id="m-cat"><option value="1">Tablets</option><option value="2">Syrup</option><option value="3">Injections</option></select>
+        <select id="m-cat">${cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select>
       </div>
       <div class="form-group"><label>HSN Code</label><input type="text" id="m-hsn"></div>
       <div class="form-group"><label>MRP</label><input type="number" id="m-mrp" value="0"></div>
@@ -1141,7 +1172,12 @@ async function saveMedicine() {
   };
   if (!data.name) return alert('Medicine name is required');
   const res = await apiFetch('/api/stock-items', { method:'POST', body:JSON.stringify(data) });
-  if (res?.success) { toast('✅ Medicine added!'); closeModal(); loadStock(); }
+  if (res?.success) {
+    toast('✅ Medicine added!');
+    closeModal();
+    loadStock();
+    loadItemDropdowns(); // Refresh dropdowns immediately
+  }
   else { alert('Error adding medicine: ' + (res?.error || 'Unknown error')); }
 }
 
@@ -1173,7 +1209,12 @@ async function saveLedger() {
   };
   if (!data.name) return alert('Account name is required');
   const res = await apiFetch('/api/ledger-accounts', { method:'POST', body:JSON.stringify(data) });
-  if (res?.success) { toast('✅ Ledger added!'); closeModal(); loadLedgers(); }
+  if (res?.success) {
+    toast('✅ Ledger added!');
+    closeModal();
+    loadLedgers();
+    loadPartyDropdowns(); // Refresh Bank/Cash dropdowns if new one added
+  }
   else { alert('Error adding ledger: ' + (res?.error || 'Unknown error')); }
 }
 
@@ -1478,24 +1519,58 @@ async function loadParties() {
 }
 
 async function loadPartyDropdowns() {
-  const data = await apiFetch('/api/parties?limit=100');
-  if (!data) return;
-  const customers = data.parties.filter(p => p.type==='Customer' || p.type==='Both');
-  const vendors   = data.parties.filter(p => p.type==='Vendor'   || p.type==='Both');
+  const [partyData, ledgerData] = await Promise.all([
+    apiFetch('/api/parties?limit=500'),
+    apiFetch('/api/ledger-accounts')
+  ]);
+
+  if (!partyData || !ledgerData) return;
+
+  const customers = partyData.parties.filter(p => p.type==='Customer' || p.type==='Both');
+  const vendors   = partyData.parties.filter(p => p.type==='Vendor'   || p.type==='Both');
+
   const custOpts  = '<option value="">Select Customer</option>' + customers.map(p=>`<option value="${p.id}" data-ledger="${p.ledger_id}">${p.name}</option>`).join('');
   const vendOpts  = '<option value="">Select Vendor</option>'   + vendors.map(p=>`<option value="${p.id}" data-ledger="${p.ledger_id}">${p.name}</option>`).join('');
+
   ['si-party','rc-party'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=custOpts; });
   ['pi-party','pv-party'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=vendOpts; });
+
+  // Populate Bank/Cash accounts for Receipt/Payment
+  const cashBank = ledgerData.accounts.filter(a => a.is_bank || a.is_cash || a.group_name?.includes('Bank') || a.group_name?.includes('Cash'));
+  const cbOpts = cashBank.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+
+  ['rc-account', 'pv-account'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = cbOpts;
+  });
+
+  // Populate Sales/Purchase ledgers
+  const incomeLeds = ledgerData.accounts.filter(a => a.nature === 'Income');
+  const expenseLeds = ledgerData.accounts.filter(a => a.nature === 'Expense');
+
+  const siLedgerEl = document.getElementById('si-ledger');
+  if (siLedgerEl) siLedgerEl.innerHTML = incomeLeds.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+
+  const piLedgerEl = document.getElementById('pi-ledger');
+  if (piLedgerEl) piLedgerEl.innerHTML = expenseLeds.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
 }
 
 // ─── STOCK ITEM DROPDOWNS ──────────────────────────────────────────────────
 let stockItems = [];
 async function loadItemDropdowns() {
-  const data = await apiFetch('/api/stock-items?limit=200');
+  const data = await apiFetch('/api/stock-items?limit=1000');
   if (!data) return;
   stockItems = data.items;
   const opts = '<option value="">Select...</option>' + stockItems.map(i=>`<option value="${i.id}">${i.name} (${i.current_qty} ${i.unit})</option>`).join('');
-  document.querySelectorAll('.si-item-sel, .pi-item-sel').forEach(sel => sel.innerHTML = opts);
+  document.querySelectorAll('.si-item-sel, .pi-item-sel').forEach(sel => {
+    const val = sel.value;
+    sel.innerHTML = opts;
+    if (val) sel.value = val;
+  });
+
+  // Populate datalist for better search
+  const dl = document.getElementById('medicine-list');
+  if (dl) dl.innerHTML = stockItems.map(i => `<option value="${i.name}" data-id="${i.id}">`).join('');
 }
 
 // ─── SALES INVOICE ─────────────────────────────────────────────────────────
@@ -1769,12 +1844,16 @@ async function loadOutstanding(partySelId, billsContainerId, vtype) {
 }
 
 async function saveReceiptVoucher() {
-  const partyId = document.getElementById('rc-party').value;
+  const partyEl = document.getElementById('rc-party');
+  const partyId = partyEl.value;
   const amount  = parseFloat(document.getElementById('rc-amount').value) || 0;
   if (!partyId || !amount) { alert('Select party and enter amount'); return; }
+
+  const partyLedgerId = partyEl.options[partyEl.selectedIndex].dataset.ledger;
+
   const ledgerEntries = [
     { ledger_id: parseInt(document.getElementById('rc-account').value), entry_type: 'Dr', amount },
-    { ledger_id: 30 + (parseInt(partyId) - 1), entry_type: 'Cr', amount }, // party ledger
+    { ledger_id: parseInt(partyLedgerId), entry_type: 'Cr', amount },
   ];
   const payload = {
     voucher_type: 'Receipt',
@@ -1806,11 +1885,15 @@ async function initPaymentForm() {
 }
 
 async function savePaymentVoucher() {
-  const partyId = document.getElementById('pv-party').value;
+  const partyEl = document.getElementById('pv-party');
+  const partyId = partyEl.value;
   const amount  = parseFloat(document.getElementById('pv-amount').value) || 0;
   if (!partyId || !amount) { alert('Select vendor and enter amount'); return; }
+
+  const partyLedgerId = partyEl.options[partyEl.selectedIndex].dataset.ledger;
+
   const ledgerEntries = [
-    { ledger_id: 40 + (parseInt(partyId) - 5), entry_type: 'Dr', amount },
+    { ledger_id: parseInt(partyLedgerId), entry_type: 'Dr', amount },
     { ledger_id: parseInt(document.getElementById('pv-account').value), entry_type: 'Cr', amount },
   ];
   const payload = {
