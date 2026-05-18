@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: eagle-pharmacy-erp
+    runtime: python
+    repo: https://github.com/YOUR_USERNAME/eagle-pharmacy
+    plan: free
+    branch: main
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DB_PATH
+        value: /opt/render/project/src/eagle_pharmacy.db
+      - key: DEBUG
+        value: false
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
