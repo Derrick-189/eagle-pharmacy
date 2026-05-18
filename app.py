@@ -966,6 +966,12 @@ def global_search():
     # Stock
     for r in conn.execute("SELECT name as title,'stock' as type, id FROM stock_items WHERE name LIKE ? OR salt_composition LIKE ? OR hsn_code LIKE ? LIMIT 5", (like, like, like)):
         results.append(dict(r))
+    # Ledgers
+    for r in conn.execute("SELECT name as title,'ledger' as type, id FROM ledger_accounts WHERE name LIKE ? LIMIT 5", (like,)):
+        results.append(dict(r))
+    # Groups
+    for r in conn.execute("SELECT name as title,'group' as type, id FROM account_groups WHERE name LIKE ? LIMIT 5", (like,)):
+        results.append(dict(r))
     return jsonify({"results": results})
 
 # ══════════════════════════════════════════════════════════════════════════════

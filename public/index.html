@@ -1098,10 +1098,12 @@ async function saveParty() {
     phone: document.getElementById('p-phone').value,
     city: document.getElementById('p-city').value,
     credit_days: parseInt(document.getElementById('p-credit-days').value) || 30,
+    opening_balance: 0, opening_type: 'Dr' // Added default values
   };
   if (!data.name) return alert('Party name is required');
   const res = await apiFetch('/api/parties', { method:'POST', body:JSON.stringify(data) });
   if (res?.success) { toast('✅ Party added!'); closeModal(); loadParties(); }
+  else { alert('Error adding party: ' + (res?.error || 'Unknown error')); }
 }
 
 // ─── ADD MEDICINE FORM ─────────────────────────────────────────────────────
@@ -1134,11 +1136,13 @@ async function saveMedicine() {
     sale_rate: parseFloat(document.getElementById('m-sale-rate').value) || 0,
     gst_rate: parseFloat(document.getElementById('m-gst').value) || 12,
     reorder_level: parseFloat(document.getElementById('m-reorder').value) || 10,
-    unit: 'Tab', purchase_unit: 'Box'
+    unit: 'Tab', purchase_unit: 'Box',
+    opening_qty: 0 // Added default value
   };
   if (!data.name) return alert('Medicine name is required');
   const res = await apiFetch('/api/stock-items', { method:'POST', body:JSON.stringify(data) });
   if (res?.success) { toast('✅ Medicine added!'); closeModal(); loadStock(); }
+  else { alert('Error adding medicine: ' + (res?.error || 'Unknown error')); }
 }
 
 // ─── ADD LEDGER FORM ───────────────────────────────────────────────────────
@@ -1164,11 +1168,13 @@ async function saveLedger() {
     name: document.getElementById('l-name').value,
     group_id: parseInt(document.getElementById('l-group').value),
     opening_balance: parseFloat(document.getElementById('l-bal').value) || 0,
-    opening_type: document.getElementById('l-type').value
+    opening_type: document.getElementById('l-type').value,
+    is_bank: 0, is_cash: 0, gst_applicable: 0 // Added default values
   };
   if (!data.name) return alert('Account name is required');
   const res = await apiFetch('/api/ledger-accounts', { method:'POST', body:JSON.stringify(data) });
   if (res?.success) { toast('✅ Ledger added!'); closeModal(); loadLedgers(); }
+  else { alert('Error adding ledger: ' + (res?.error || 'Unknown error')); }
 }
 
 // ─── ADD GROUP FORM ────────────────────────────────────────────────────────
@@ -1193,10 +1199,12 @@ async function saveGroup() {
     name: document.getElementById('g-name').value,
     parent_id: document.getElementById('g-parent').value ? parseInt(document.getElementById('g-parent').value) : null,
     nature: document.getElementById('g-nature').value,
+    sequence: 0 // Added default value
   };
   if (!data.name) return alert('Group name is required');
   const res = await apiFetch('/api/account-groups', { method:'POST', body:JSON.stringify(data) });
   if (res?.success) { toast('✅ Group added!'); closeModal(); loadGroups(); }
+  else { alert('Error adding group: ' + (res?.error || 'Unknown error')); }
 }
 
 // ─── EXPORT / DOWNLOAD ─────────────────────────────────────────────────────
@@ -2102,6 +2110,10 @@ function goToSearchResult(type, id) {
     showPage('stock');
   } else if (type === 'voucher') {
     showPage('vouchers');
+  } else if (type === 'ledger') {
+    showPage('ledger');
+  } else if (type === 'group') {
+    showPage('groups');
   }
 }
 
